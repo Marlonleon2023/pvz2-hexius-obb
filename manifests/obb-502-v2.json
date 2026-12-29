@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "fileName": "main.502.com.ea.game.pvz2_hex.obb",
+  "size": 1445244928,
+  "sha256": "2db7e3d717748521a4b9623d3e9e8e46e08bd473b9494fcb6c5eff6e17fe2a43",
+  "parts": [
+    {
+      "name": "obb.part001",
+      "url": "https://github.com/Marlonleon2023/pvz2-hexius-obb/releases/download/obb-502-v2/obb.part001",
+      "size": 1073741824,
+      "sha256": "2b3a80ff91a3dac5bbe2e7ae154ccc3fa586daf4c662dc25c45da4326e8552ef"
+    },
+    {
+      "name": "obb.part002",
+      "url": "https://github.com/Marlonleon2023/pvz2-hexius-obb/releases/download/obb-502-v2/obb.part002",
+      "size": 371503104,
+      "sha256": "cc5892ae66628b2d4a4b85a530a9e7b7af7e05df94c7bd9c7f2399a5ea9f86da"
+    }
+  ]
+}

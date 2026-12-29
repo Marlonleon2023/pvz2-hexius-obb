@@ -4,23 +4,23 @@ Repositorio de assets de descarga del OBB de **PVZ2 Hexius** (`com.ea.game.pvz2_
 
 Las partes del OBB **no se guardan en git**: se publican como assets de un GitHub Release para no superar el límite de 100 MB por archivo de git y para aprovechar el límite de GitHub Releases de hasta 1000 assets por release, menos de 2 GiB por archivo y sin límite de tamaño total ni de ancho de banda.
 
-## Release actual: `obb-502-v1`
+## Release actual: `obb-502-v2`
 
 OBB: `main.502.com.ea.game.pvz2_hex.obb`
 
-- Tamaño: `1445756928` bytes
-- SHA-256: `259dbf94a2c3de6ca01e91fa97fed5e558caa72efeec4b1a708046b391a2e975`
+- Tamaño: `1445244928` bytes
+- SHA-256: `2db7e3d717748521a4b9623d3e9e8e46e08bd473b9494fcb6c5eff6e17fe2a43`
 
 Assets:
 
 | Asset | Tamaño | SHA-256 |
 |---|---:|---|
-| [obb.part001](https://github.com/Marlonleon2023/pvz2-hexius-obb/releases/download/obb-502-v1/obb.part001) | 1073741824 | `8927cb13397c63de0d53a0a08d6584ac249627b69762cfcc721e9416f764dc1a` |
-| [obb.part002](https://github.com/Marlonleon2023/pvz2-hexius-obb/releases/download/obb-502-v1/obb.part002) | 372015104 | `7913e54474f5f8c39bf3edde53866be63bcb03ae1227f341e3b028383b0c5d04` |
-| [hexius_obb.json](https://github.com/Marlonleon2023/pvz2-hexius-obb/releases/download/obb-502-v1/hexius_obb.json) | 704 | manifiesto |
-| [SHA256SUMS.txt](https://github.com/Marlonleon2023/pvz2-hexius-obb/releases/download/obb-502-v1/SHA256SUMS.txt) | 256 | sumas de verificación |
+| [obb.part001](https://github.com/Marlonleon2023/pvz2-hexius-obb/releases/download/obb-502-v2/obb.part001) | 1073741824 | `2b3a80ff91a3dac5bbe2e7ae154ccc3fa586daf4c662dc25c45da4326e8552ef` |
+| [obb.part002](https://github.com/Marlonleon2023/pvz2-hexius-obb/releases/download/obb-502-v2/obb.part002) | 371503104 | `cc5892ae66628b2d4a4b85a530a9e7b7af7e05df94c7bd9c7f2399a5ea9f86da` |
+| [hexius_obb.json](https://github.com/Marlonleon2023/pvz2-hexius-obb/releases/download/obb-502-v2/hexius_obb.json) | 704 | manifiesto |
+| [SHA256SUMS.txt](https://github.com/Marlonleon2023/pvz2-hexius-obb/releases/download/obb-502-v2/SHA256SUMS.txt) | 256 | sumas de verificación |
 
-El manifiesto también está copiado en [`manifests/obb-502-v1.json`](manifests/obb-502-v1.json) dentro del repo.
+El manifiesto también está copiado en [`manifests/obb-502-v2.json`](manifests/obb-502-v2.json) dentro del repo.
 
 > Las URLs de `releases/download/...` responden con una redirección `302` a una URL firmada temporal. El descargador debe seguir redirecciones manualmente y volver a pedir la URL original de GitHub al reanudar.
 
@@ -81,7 +81,7 @@ cmd /c copy /b obb.part001 + obb.part002 main.502.com.ea.game.pvz2_hex.obb
 Get-FileHash .\main.502.com.ea.game.pvz2_hex.obb -Algorithm SHA256
 ```
 
-El hash debe coincidir con `259dbf94a2c3de6ca01e91fa97fed5e558caa72efeec4b1a708046b391a2e975`.
+El hash debe coincidir con `2db7e3d717748521a4b9623d3e9e8e46e08bd473b9494fcb6c5eff6e17fe2a43`.
 
 ### Subir assets a GitHub Releases
 
