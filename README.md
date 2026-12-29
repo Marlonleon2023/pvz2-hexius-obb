@@ -83,6 +83,23 @@ Get-FileHash .\main.502.com.ea.game.pvz2_hex.obb -Algorithm SHA256
 
 El hash debe coincidir con `259dbf94a2c3de6ca01e91fa97fed5e558caa72efeec4b1a708046b391a2e975`.
 
+### Subir assets a GitHub Releases
+
+Desde Git Bash (con credencial de GitHub ya guardada en Git Credential Manager):
+
+```bash
+cd "/c/Users/Marlon Leon/Downloads/PVZ2_Modding/PVZ2_Archivos_Juego/pvz2-hexius-obb"
+bash upload-release.sh
+```
+
+El script busca o crea el release borrador, omite los assets ya subidos, borra/reemplaza los incompletos, sube cada archivo con barra de progreso de `curl` y publica el release al final.
+
+Para otro tag:
+
+```bash
+TAG=obb-502-v2 bash upload-release.sh
+```
+
 ## Notas para publicar un release nuevo
 
 - Crear el release con el tag correspondiente (por ejemplo `obb-502-v2`).
