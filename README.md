@@ -100,9 +100,46 @@ Para otro tag:
 TAG=obb-502-v2 bash upload-release.sh
 ```
 
+## Manifiesto remoto firmado (`latest.json`)
+
+El APK con descarga remota consulta:
+
+- `https://raw.githubusercontent.com/Marlonleon2023/pvz2-hexius-obb/main/latest.json`
+- `https://raw.githubusercontent.com/Marlonleon2023/pvz2-hexius-obb/main/latest.json.sig`
+
+El archivo `.sig` contiene la firma **SHA-256 with RSA** del contenido exacto de `latest.json` en Base64. El APK lleva incrustada la clave pública RSA del keystore `hexius-release.jks`; si la firma no es válida, ignora el manifiesto remoto y usa el último manifiesto válido guardado en caché o el manifiesto embebido en `assets/hexius_obb.json`.
+
+- Comprobación en segundo plano: al arrancar con el OBB ya listo, como máximo una vez cada **6 horas**. Si falla la red, reintenta a los **30 minutos**.
+- En una instalación nueva o descarga pendiente, intenta leer el manifiesto remoto antes de descargar; si no hay red o falla, usa el manifiesto embebido o el último válido en caché.
+- El cliente solo sustituye el OBB después de verificar el SHA-256 completo del archivo descargado.
+- El manifiesto remoto solo se acepta si su `version` es mayor que la del manifiesto embebido.
+
+### Firmar `latest.json`
+
+`latest.json` es una copia del manifiesto de la release actual. Para publicar una versión nueva:
+
+```powershell
+# 1. Generar/copiar el manifiesto nuevo en latest.json (versión 2, 3, ...)
+#    Las URLs deben apuntar al release nuevo (obb-502-v2, ...)
+
+# 2. Configurar la contraseña del keystore y firmar
+$env:HEXIUS_KEY_PASS = "hexius123"
+cmd /c sign-manifest.cmd
+
+# Si se usa otro keystore/alias/archivo, pasar los 4 argumentos:
+cmd /c sign-manifest.cmd "ruta\keystore.jks" hexius latest.json latest.json.sig
+```
+
+El script `sign-manifest.cmd` usa por defecto `..\..\PVZ2_Herramientas\keys\hexius-release.jks` y el alias `hexius`, y ejecuta `tools\SignManifest.java` con el JDK instalado. El archivo `.sig` generado debe subirse a la rama `main` junto con `latest.json`.
+
+> No subir nunca el keystore ni la contraseña al repositorio. Si se cambia la clave pública, hay que recompilar el APK con la nueva clave incrustada.
+
 ## Notas para publicar un release nuevo
 
-- Crear el release con el tag correspondiente (por ejemplo `obb-502-v2`).
-- Subir como assets las partes y `hexius_obb.json` (y opcionalmente `SHA256SUMS.txt`).
-- No borrar releases antiguos: los APK antiguos siguen apuntando a su tag.
-- El APK lleva el manifiesto embebido en `assets/hexius_obb.json`; el cliente nunca debe confiar en un manifiesto remoto sin verificar SHA-256.
+1. Generar las partes y el manifiesto nuevos con `split-obb.exe -GitHubUser Marlonleon2023 -Tag obb-502-v2 -Version 2`.
+2. Crear el release y subir las partes, `hexius_obb.json` y `SHA256SUMS.txt` (`TAG=obb-502-v2 bash upload-release.sh`).
+3. Copiar el manifiesto nuevo a `latest.json`, firmarlo con `sign-manifest.cmd` y hacer commit/push de `latest.json` y `latest.json.sig` a `main`.
+4. Los APK con descarga remota detectarán la versión nueva y descargarán sus partes; los APK antiguos seguirán usando su manifiesto embebido.
+5. No borrar releases antiguos: los APK antiguos siguen apuntando a su tag.
+6. El APK lleva el manifiesto embebido en `assets/hexius_obb.json` como respaldo; el cliente valida la firma RSA del manifiesto remoto antes de confiar en él.
+
