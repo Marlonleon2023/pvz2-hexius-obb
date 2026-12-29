@@ -1,0 +1,12 @@
+# OBB originales (pesan >1 GiB; no se suben a git)
+*.obb
+*.obb.*
+*.part
+
+# Partes generadas y staging local (se suben a GitHub Releases, no a git)
+release/
+parts/
+staging/
+
+# Temporales
+*.tmp
